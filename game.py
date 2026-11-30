@@ -8,3 +8,9 @@ pygame.init()
 WIDTH, HEIGHT = 900, 650
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption("Fish Ninja")
+
+clock = pygame.time.Clock()
+
+
+font = pygame.font.SysFont("simhei", 30)
+big_font = pygame.font.SysFont("simhei", 55)
