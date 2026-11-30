@@ -14,3 +14,8 @@ clock = pygame.time.Clock()
 
 font = pygame.font.SysFont("simhei", 30)
 big_font = pygame.font.SysFont("simhei", 55)
+
+
+BG = (10, 45, 75)
+WHITE = (255, 255, 255)
+RED = (255, 60, 60)
