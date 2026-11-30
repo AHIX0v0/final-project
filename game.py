@@ -19,3 +19,8 @@ big_font = pygame.font.SysFont("simhei", 55)
 BG = (10, 45, 75)
 WHITE = (255, 255, 255)
 RED = (255, 60, 60)
+
+
+score = 0
+lives = 5
+game_over = False
