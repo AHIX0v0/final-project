@@ -60,7 +60,7 @@ class Fish:
     def update(self):
         self.x += self.vx
         self.y += self.vy
-        self.vy += 0.25
+        self.vy += 0.30
 
     def draw(self):
      if self.bomb:
