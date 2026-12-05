@@ -38,3 +38,102 @@ FISH_TYPES = [
     ("🐬", (100, 220, 230)),
     ("🐙", (200, 80, 220))
 ]
+
+
+
+class Fish:
+    def __init__(self):
+        self.x = random.randint(80, WIDTH - 80)
+        self.y = HEIGHT + 40
+        self.vx = random.uniform(-3, 3)
+        self.vy = random.uniform(-14, -9)
+        self.radius = 30
+
+        self.bomb = random.random() < 0.12
+
+        if self.bomb:
+            self.name = "炸弹"
+            self.color = (30, 30, 30)
+        else:
+            self.name, self.color = random.choice(FISH_TYPES)
+
+    def update(self):
+        self.x += self.vx
+        self.y += self.vy
+        self.vy += 0.35
+
+    def draw(self):
+        pygame.draw.circle(
+            screen,
+            self.color,
+            (int(self.x), int(self.y)),
+            self.radius
+        )
+
+        if self.bomb:
+            pygame.draw.circle(
+                screen, RED,
+                (int(self.x), int(self.y)),
+                10
+            )
+        else:
+            pygame.draw.circle(
+                screen, WHITE,
+                (int(self.x - 8), int(self.y - 8)),
+                5
+            )
+
+    def hit(self, x, y):
+        return math.hypot(
+            self.x - x,
+            self.y - y
+        ) < self.radius + 12
+
+
+def create_particles(x, y, color):
+    for _ in range(15):
+        particles.append({
+            "x": x,
+            "y": y,
+            "vx": random.uniform(-5, 5),
+            "vy": random.uniform(-5, 5),
+            "life": 30,
+            "color": color
+        })
+
+
+def update_particles():
+    for p in particles[:]:
+        p["x"] += p["vx"]
+        p["y"] += p["vy"]
+        p["life"] -= 1
+
+        pygame.draw.circle(
+            screen,
+            p["color"],
+            (int(p["x"]), int(p["y"])),
+            4
+        )
+
+        if p["life"] <= 0:
+            particles.remove(p)
+
+
+def draw_text(text, font, color, x, y):
+    image = font.render(text, True, color)
+    screen.blit(image, (x, y))
+
+
+def reset_game():
+    global score, lives, game_over
+    score = 0
+    lives = 3
+    game_over = False
+    fishes.clear()
+    particles.clear()
+    trail.clear()
+
+SPAWN_EVENT = pygame.USEREVENT + 1
+pygame.time.set_timer(SPAWN_EVENT, 900)
+
+running = True
