@@ -195,7 +195,7 @@ while running:
                     fishes.remove(fish)
 
 
-  for fish in fishes[:]:
+    for fish in fishes[:]:
             fish.update()
             fish.draw()
 
@@ -208,3 +208,15 @@ while running:
                 if lives <= 0:
                     game_over = True
 
+
+
+    update_particles()
+
+      
+    if len(trail) > 1:
+            pygame.draw.lines(
+                screen, WHITE, False, trail, 5
+            )
+
+    if len(trail) > 15:
+            trail.pop(0)
