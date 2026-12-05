@@ -194,3 +194,17 @@ while running:
 
                     fishes.remove(fish)
 
+
+  for fish in fishes[:]:
+            fish.update()
+            fish.draw()
+
+            if fish.y > HEIGHT + 50:
+                if not fish.bomb:
+                    lives -= 1
+
+                fishes.remove(fish)
+
+                if lives <= 0:
+                    game_over = True
+
