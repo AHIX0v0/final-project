@@ -1,4 +1,7 @@
-Fruit Slice Simple Arcade Game
+Fruit Slice Simple Arcade Game(Fish.ver)
+
+I changed Fruit to Fish so its not just a copy of an old game
+Fruit = Fish
 
 Repository: https://github.com/AHIX0v0/final-project
 
