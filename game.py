@@ -46,7 +46,7 @@ class Fish:
         self.x = random.randint(80, WIDTH - 80)
         self.y = HEIGHT + 40
         self.vx = random.uniform(-3, 3)
-        self.vy = random.uniform(-20, -15)
+        self.vy = random.uniform(-15, -18)
         self.radius = 30
 
         self.bomb = random.random() < 0.12
