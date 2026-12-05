@@ -136,6 +136,7 @@ def reset_game():
 SPAWN_EVENT = pygame.USEREVENT + 1
 pygame.time.set_timer(SPAWN_EVENT, 900)
 
+
 running = True
 
 while running:
@@ -161,21 +162,20 @@ while running:
             if game_over and event.key == pygame.K_SPACE:
                 reset_game()
 
-
-  
     screen.fill(BG)
 
-
+    # Background bubbles
     for i in range(12):
         x = (i * 97 + pygame.time.get_ticks() // 30) % WIDTH
         y = (i * 71) % HEIGHT
+
         pygame.draw.circle(
             screen, (30, 85, 115), (x, y), 4
         )
 
     if not game_over:
 
-    
+        # Mouse slicing
         if pygame.mouse.get_pressed()[0]:
             trail.append((mouse_x, mouse_y))
 
@@ -194,8 +194,8 @@ while running:
 
                     fishes.remove(fish)
 
-
-    for fish in fishes[:]:
+        # Update and draw fish
+        for fish in fishes[:]:
             fish.update()
             fish.draw()
 
@@ -208,38 +208,28 @@ while running:
                 if lives <= 0:
                     game_over = True
 
+        # Update particles
+        update_particles()
 
-
-    update_particles()
-
-      
-    if len(trail) > 1:
+        # Draw slicing trail
+        if len(trail) > 1:
             pygame.draw.lines(
                 screen, WHITE, False, trail, 5
             )
 
-    if len(trail) > 15:
+        if len(trail) > 15:
             trail.pop(0)
 
+        # Display score and lives
+        draw_text(f"Score: {score}", font, WHITE, 20, 20)
+        draw_text(f"Lives: {lives}", font, RED, 20, 60)
+        draw_text("Cut The Fish!", font, WHITE, 350, 20)
 
-    draw_text(
-            f"分数: {score}",
-            font, WHITE, 20, 20
-        )
+    else:
 
-    draw_text(
-            f"生命: {'♥ ' * lives}",
-            font, RED, 20, 60
-        )
-
-    draw_text(
-            "疯狂切鱼",
-            font, WHITE, 350, 20
-        )
-
-else:
+        # Game over screen
         draw_text(
-            "GAME OVER！",
+            "GAME OVER!",
             big_font, RED, 290, 220
         )
 
@@ -253,9 +243,8 @@ else:
             font, WHITE, 300, 380
         )
 
-
-pygame.display.flip()
+    # Update the screen every frame
+    pygame.display.flip()
 
 pygame.quit()
 sys.exit()
-            
