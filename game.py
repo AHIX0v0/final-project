@@ -63,12 +63,28 @@ class Fish:
         self.vy += 0.35
 
     def draw(self):
+     if self.bomb:
         pygame.draw.circle(
-            screen,
-            self.color,
-            (int(self.x), int(self.y)),
-            self.radius
+            screen, (30, 30, 30),
+            (int(self.x), int(self.y)), 30
         )
+
+        pygame.draw.circle(
+            screen, RED,
+            (int(self.x), int(self.y)), 10
+        )
+
+     else:
+        fish_font = pygame.font.SysFont("segoeuiemoji", 45)
+
+        image = fish_font.render(self.name, True, WHITE)
+
+        rect = image.get_rect(
+            center=(int(self.x), int(self.y))
+        )
+
+        screen.blit(image, rect)
+            
 
         if self.bomb:
             pygame.draw.circle(
