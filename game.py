@@ -160,3 +160,37 @@ while running:
         if event.type == pygame.KEYDOWN:
             if game_over and event.key == pygame.K_SPACE:
                 reset_game()
+
+
+  
+    screen.fill(BG)
+
+
+    for i in range(12):
+        x = (i * 97 + pygame.time.get_ticks() // 30) % WIDTH
+        y = (i * 71) % HEIGHT
+        pygame.draw.circle(
+            screen, (30, 85, 115), (x, y), 4
+        )
+
+    if not game_over:
+
+    
+        if pygame.mouse.get_pressed()[0]:
+            trail.append((mouse_x, mouse_y))
+
+            for fish in fishes[:]:
+                if fish.hit(mouse_x, mouse_y):
+
+                    if fish.bomb:
+                        game_over = True
+                    else:
+                        score += 10
+                        create_particles(
+                            fish.x,
+                            fish.y,
+                            fish.color
+                        )
+
+                    fishes.remove(fish)
+
