@@ -220,3 +220,42 @@ while running:
 
     if len(trail) > 15:
             trail.pop(0)
+
+
+    draw_text(
+            f"分数: {score}",
+            font, WHITE, 20, 20
+        )
+
+    draw_text(
+            f"生命: {'♥ ' * lives}",
+            font, RED, 20, 60
+        )
+
+    draw_text(
+            "疯狂切鱼",
+            font, WHITE, 350, 20
+        )
+
+else:
+        draw_text(
+            "GAME OVER！",
+            big_font, RED, 290, 220
+        )
+
+        draw_text(
+            f"FINAL SCORE: {score}",
+            font, WHITE, 350, 310
+        )
+
+        draw_text(
+            "SPACE TO RESTART",
+            font, WHITE, 300, 380
+        )
+
+
+pygame.display.flip()
+
+pygame.quit()
+sys.exit()
+            
