@@ -5,32 +5,34 @@ import sys
 
 pygame.init()
 
-WIDTH, HEIGHT = 900, 650
-screen = pygame.display.set_mode((WIDTH, HEIGHT))
-pygame.display.set_caption("Cut The Fish!")
+def main():
 
-clock = pygame.time.Clock()
+ WIDTH, HEIGHT = 900, 650
+ screen = pygame.display.set_mode((WIDTH, HEIGHT))
+ pygame.display.set_caption("Cut The Fish!")
 
-
-font = pygame.font.SysFont("simhei", 30)
-big_font = pygame.font.SysFont("simhei", 55)
+ clock = pygame.time.Clock()
 
 
-BG = (10, 45, 75)
-WHITE = (255, 255, 255)
-RED = (255, 60, 60)
+ font = pygame.font.SysFont("simhei", 30)
+ big_font = pygame.font.SysFont("simhei", 55)
 
 
-score = 0
-lives = 5
-game_over = False
+ BG = (10, 45, 75)
+ WHITE = (255, 255, 255)
+ RED = (255, 60, 60)
+ 
+
+ score = 0
+ lives = 5
+ game_over = False
 
 
-fishes = []
-particles = []
-trail = []
+ fishes = []
+ particles = []
+ trail = []
 
-FISH_TYPES = [
+ FISH_TYPES = [
     ("🐟", (80, 180, 255)),
     ("🐠", (255, 150, 40)),
     ("🐡", (255, 220, 60)),
@@ -41,7 +43,7 @@ FISH_TYPES = [
 
 
 
-class Fish:
+ class Fish:
     def __init__(self):
         self.x = random.randint(80, WIDTH - 80)
         self.y = HEIGHT + 40
@@ -106,7 +108,7 @@ class Fish:
         ) < self.radius + 12
 
 
-def create_particles(x, y, color):
+ def create_particles(x, y, color):
     for _ in range(15):
         particles.append({
             "x": x,
@@ -118,7 +120,7 @@ def create_particles(x, y, color):
         })
 
 
-def update_particles():
+ def update_particles():
     for p in particles[:]:
         p["x"] += p["vx"]
         p["y"] += p["vy"]
@@ -135,12 +137,12 @@ def update_particles():
             particles.remove(p)
 
 
-def draw_text(text, font, color, x, y):
+ def draw_text(text, font, color, x, y):
     image = font.render(text, True, color)
     screen.blit(image, (x, y))
 
 
-def reset_game():
+ def reset_game():
     global score, lives, game_over
     score = 0
     lives = 3
@@ -149,13 +151,13 @@ def reset_game():
     particles.clear()
     trail.clear()
 
-SPAWN_EVENT = pygame.USEREVENT + 1
-pygame.time.set_timer(SPAWN_EVENT, 900)
+ SPAWN_EVENT = pygame.USEREVENT + 1
+ pygame.time.set_timer(SPAWN_EVENT, 900)
 
 
-running = True
+ running = True
 
-while running:
+ while running:
 
     clock.tick(60)
     mouse_x, mouse_y = pygame.mouse.get_pos()
@@ -262,5 +264,11 @@ while running:
     # Update the screen every frame
     pygame.display.flip()
 
-pygame.quit()
-sys.exit()
+ pygame.quit()
+ sys.exit()
+
+
+
+
+if __name__ == "__main__":
+    main()
