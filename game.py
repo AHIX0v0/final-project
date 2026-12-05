@@ -137,3 +137,26 @@ SPAWN_EVENT = pygame.USEREVENT + 1
 pygame.time.set_timer(SPAWN_EVENT, 900)
 
 running = True
+
+while running:
+
+    clock.tick(60)
+    mouse_x, mouse_y = pygame.mouse.get_pos()
+
+    for event in pygame.event.get():
+
+        if event.type == pygame.QUIT:
+            running = False
+
+        if event.type == SPAWN_EVENT and not game_over:
+            fishes.append(Fish())
+
+        if event.type == pygame.MOUSEBUTTONDOWN:
+            trail.clear()
+
+        if event.type == pygame.MOUSEBUTTONUP:
+            trail.clear()
+
+        if event.type == pygame.KEYDOWN:
+            if game_over and event.key == pygame.K_SPACE:
+                reset_game()
