@@ -75,7 +75,7 @@ class Fish:
         )
 
      else:
-        fish_font = pygame.font.SysFont("segoeuiemoji", 45)
+        fish_font = pygame.font.SysFont("segoeuiemoji", 60)
 
         image = fish_font.render(self.name, True, WHITE)
 
