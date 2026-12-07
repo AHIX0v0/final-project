@@ -2,10 +2,20 @@ import pygame
 import random
 import math
 import sys
-
+from pathlib import Path
 pygame.init()
 
 def main():
+
+ pygame.mixer.init()
+
+
+ BASE_DIR = Path(__file__).resolve().parent
+ ASSET_DIR = BASE_DIR / "assets"
+
+
+ slice_sound = pygame.mixer.Sound(str(ASSET_DIR / "click.wav"))
+ bomb_sound = pygame.mixer.Sound(str(ASSET_DIR / "explosion.wav"))
 
  WIDTH, HEIGHT = 900, 650
  screen = pygame.display.set_mode((WIDTH, HEIGHT))
