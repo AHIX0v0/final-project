@@ -167,9 +167,9 @@ def main():
 
 
  def reset_game():
-    global score, lives, game_over
+    nonlocal score, lives, game_over
     score = 0
-    lives = 3
+    lives = 5
     game_over = False
     fishes.clear()
     particles.clear()
