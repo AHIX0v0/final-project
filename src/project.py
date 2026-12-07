@@ -7,6 +7,14 @@ pygame.init()
 
 def main():
 
+ pygame.mixer.music.load(
+    str(ASSET_DIR / "bg song.wav")
+ )
+
+ pygame.mixer.music.set_volume(0.3)
+
+ pygame.mixer.music.play(-1)
+
  pygame.mixer.init()
 
 
@@ -211,8 +219,11 @@ def main():
                 if fish.hit(mouse_x, mouse_y):
 
                     if fish.bomb:
+                        bomb_sound.play()
                         game_over = True
+                    
                     else:
+                        slice_sound.play()
                         score += 10
                         create_particles(
                             fish.x,
