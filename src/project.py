@@ -3,27 +3,33 @@ import random
 import math
 import sys
 from pathlib import Path
-pygame.init()
+
 
 def main():
 
+ pygame.init()
+ pygame.mixer.init()
+
+    # Find the assets folder
+ BASE_DIR = Path(__file__).resolve().parent.parent
+ ASSET_DIR = BASE_DIR / "assets"
+
+    # Load background music
  pygame.mixer.music.load(
-    str(ASSET_DIR / "bg song.wav")
+        str(ASSET_DIR / "bg song.wav")
  )
 
  pygame.mixer.music.set_volume(0.3)
-
  pygame.mixer.music.play(-1)
 
- pygame.mixer.init()
+    # Load sound effects
+ slice_sound = pygame.mixer.Sound(
+     str(ASSET_DIR / "click.wav")
+ )
 
-
- BASE_DIR = Path(__file__).resolve().parent
- ASSET_DIR = BASE_DIR / "assets"
-
-
- slice_sound = pygame.mixer.Sound(str(ASSET_DIR / "click.wav"))
- bomb_sound = pygame.mixer.Sound(str(ASSET_DIR / "explosion.wav"))
+ bomb_sound = pygame.mixer.Sound(
+     str(ASSET_DIR / "explosion.wav")
+ )
 
  WIDTH, HEIGHT = 900, 650
  screen = pygame.display.set_mode((WIDTH, HEIGHT))
